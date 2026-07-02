@@ -104,7 +104,7 @@ The provenance report (Step 6 below) accounts for every verified doc used and ev
   `## TODO — How-To Snippets require at least one verified user-flows.md or features.md`.
 
 In all cases, every skipped doc is recorded in the provenance Skipped list with its reason
-(`todo`, `partial`, or `missing`).
+(`todo`, `partial`, `missing`, or `no status`).
 
 ---
 

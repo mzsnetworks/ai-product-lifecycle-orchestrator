@@ -123,6 +123,6 @@ All generator references live under `references/generators/`. This table is for 
 | `references/document-selection.md` | Full selection algorithm — how to map request to candidate docs via MANIFEST |
 | `references/quality-checklist.md` | Pre-write checklist run before every artifact |
 | `references/generators/<name>.md` | Generator-specific instructions (one file per artifact type) |
-| `examples/` | End-to-end worked example (infographic brief from a sample knowledge base) |
+| `examples/` | End-to-end worked example (user guide generated from a sample knowledge base) |
 | `docs/app-info/MANIFEST.md` | Runtime routing table — which doc feeds which artifact |
 | `docs/app-info/INDEX.md` | Runtime trust table — which docs are verified vs. todo/partial |

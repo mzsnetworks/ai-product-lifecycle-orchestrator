@@ -137,7 +137,7 @@ A verified `glossary.md` may be appended as a consistency appendix; if it is `to
 it silently — no Skipped entry, since it is a consistency enhancement, not a content source.
 
 In all cases, every skipped doc is recorded in the provenance Skipped list with its reason
-(`todo`, `partial`, or `missing`).
+(`todo`, `partial`, `missing`, or `no status`).
 
 ---
 
