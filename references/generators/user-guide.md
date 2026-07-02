@@ -110,7 +110,7 @@ The provenance report (Step 6 below) accounts for every verified doc used and ev
   - Troubleshooting
   ```
 
-  Record in provenance: Skipped: `user-flows.md (todo|partial|missing)`.
+  Record in provenance: Skipped: `user-flows.md (todo|partial|missing|no status)`.
 
 - If **`features.md`** is not verified: the Feature Reference table (section 5) cannot be
   generated. Emit the section as:
@@ -167,7 +167,7 @@ In all cases, every skipped doc is recorded in the provenance Skipped list with 
    ```markdown
    **Provenance**
    - Used: <doc> (verified), …
-   - Skipped: <doc> (todo|partial|missing), …
+   - Skipped: <doc> (todo|partial|missing|no status), …
    - Gaps: <N> `## TODO` block(s) — <brief note per gap>
    ```
 

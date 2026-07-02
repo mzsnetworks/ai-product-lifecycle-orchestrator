@@ -7,7 +7,7 @@ last-reviewed: 2026-07-02
 # Generator Template
 
 This is a **meta-file** — it documents the required shape every generator must follow. It is not
-itself a generator and produces no artifacts. Tasks 6–9 copy this shape for each new generator.
+itself a generator and produces no artifacts. Every other generator in this directory copies this shape.
 
 ---
 
@@ -25,7 +25,7 @@ disclosure) and new artifact types can be added without touching `SKILL.md` or o
 ## Required Shape
 
 Each generator file must carry **all five headings below**, formatted exactly as shown
-(bold heading word, em-dash, description on the same line). Tasks 6–9 verify this with:
+(bold heading word, em-dash, description on the same line). All generators verify this with:
 
 ```bash
 grep -E "^\*\*(Consumes|Emits|Structure|Grounding|Status)" references/generators/<name>.md | wc -l
@@ -110,7 +110,14 @@ the fallback for optional docs; note that skipped docs appear in the provenance 
    verified Consumed docs. Mark any missing fact as `## TODO`.
 4. Run `references/quality-checklist.md`. Fix any failures before proceeding.
 5. Write the artifact to the output path in **Emits**.
-6. Print the provenance report (Used / Skipped / Gaps).
+6. Print the provenance report:
+
+   ```markdown
+   **Provenance**
+   - Used: <doc> (verified), …
+   - Skipped: <doc> (todo|partial|missing|no status), …
+   - Gaps: <N> `## TODO` block(s) — <brief note per gap>
+   ```
 ```
 
 ---
