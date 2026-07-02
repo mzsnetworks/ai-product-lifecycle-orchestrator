@@ -47,7 +47,7 @@ Read `docs/app-info/MANIFEST.md`. Its `Used For` column is the authoritative rou
 
 ### The Consumes floor — a generator's declared inputs are always candidates
 
-MANIFEST narrows priority and ordering and MAY ADD further candidates, but it may **never
+MANIFEST MAY ADD further candidates, but it may **never
 suppress** a document the chosen generator declares it consumes. Each generator's `Consumes` table
 (in `references/generators/<name>.md`) lists the docs that generator reads — **at minimum every
 REQUIRED one, and its optional ones too**. Those declared docs are ALWAYS candidates, regardless of
