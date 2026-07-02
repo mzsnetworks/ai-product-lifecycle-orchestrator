@@ -56,11 +56,11 @@ Then use this fixed-set table in place of MANIFEST:
 
 | File | Used For |
 |------|----------|
-| `00-overview.md` | Website copy, exec deck, onboarding |
-| `architecture.md` | Diagrams, executive deck, admin guide |
+| `00-overview.md` | Website copy, exec deck, onboarding, user guide |
+| `architecture.md` | Diagrams, executive deck, admin guide, infographic |
 | `tech-stack.md` | Onboarding, training |
 | `data-model.md` | API docs, developer documentation |
-| `features.md` | Marketing, website, sales, user guide |
+| `features.md` | Marketing, website, sales, user guide, infographic |
 | `users.md` | Onboarding, marketing |
 | `user-flows.md` | User guides, infographics, training |
 | `ui-layout.md` | User guides, onboarding |
@@ -71,7 +71,7 @@ Then use this fixed-set table in place of MANIFEST:
 | `security.md` | Admin guide, security review |
 | `roadmap.md` | Exec deck, release planning |
 | `changelog.md` | Release notes |
-| `faq-troubleshooting.md` | Support docs, website FAQ |
+| `faq-troubleshooting.md` | Support docs, website FAQ, user guide |
 | `glossary.md` | All uses, consistency |
 
 Apply the same matching procedure (step 2 above) against this table.
@@ -177,11 +177,11 @@ Scanning `examples/app-info/MANIFEST.md` for rows whose `Used For` contains "use
 
 | File | Used For (excerpt) | Matched? |
 |------|--------------------|----------|
-| `00-overview.md` | Website copy, exec deck, onboarding | no |
-| `architecture.md` | Diagrams, executive deck, admin guide | no |
+| `00-overview.md` | Website copy, exec deck, onboarding, **user guide** | YES |
+| `architecture.md` | Diagrams, executive deck, admin guide, infographic | no |
 | `tech-stack.md` | Onboarding, training | no |
 | `data-model.md` | API docs, developer documentation | no |
-| `features.md` | Marketing, website, sales, **user guide** | YES |
+| `features.md` | Marketing, website, sales, **user guide**, infographic | YES |
 | `users.md` | Onboarding, marketing | no |
 | `user-flows.md` | **User guides**, infographics, training | YES |
 | `ui-layout.md` | **User guides**, onboarding | YES |
@@ -192,10 +192,10 @@ Scanning `examples/app-info/MANIFEST.md` for rows whose `Used For` contains "use
 | `security.md` | Admin guide, security review | no |
 | `roadmap.md` | Exec deck, release planning | no |
 | `changelog.md` | Release notes | no |
-| `faq-troubleshooting.md` | Support docs, website FAQ | no |
+| `faq-troubleshooting.md` | Support docs, website FAQ, **user guide** | YES |
 | `glossary.md` | **All uses**, consistency | YES (all uses) |
 
-**Candidate set:** `features.md`, `user-flows.md`, `ui-layout.md`, `glossary.md`
+**Candidate set:** `00-overview.md`, `features.md`, `user-flows.md`, `ui-layout.md`, `faq-troubleshooting.md`, `glossary.md`
 
 ### Step 3 result — trust gate
 
@@ -203,18 +203,20 @@ Reading each candidate's frontmatter `status:` (cross-checked against INDEX.md):
 
 | File | INDEX status | Frontmatter status | Decision |
 |------|--------------|--------------------|----------|
+| `00-overview.md` | verified | verified | KEEP |
 | `features.md` | verified | verified | KEEP |
 | `user-flows.md` | verified | verified | KEEP |
 | `ui-layout.md` | todo | todo | DROP |
+| `faq-troubleshooting.md` | verified | verified | KEEP |
 | `glossary.md` | todo | todo | DROP |
 
-**Trusted set:** `features.md`, `user-flows.md`
+**Trusted set:** `00-overview.md`, `features.md`, `user-flows.md`, `faq-troubleshooting.md`
 
 ### Provenance report for this run
 
 ```markdown
 **Provenance**
-- Used: features.md (verified), user-flows.md (verified)
+- Used: 00-overview.md (verified), features.md (verified), user-flows.md (verified), faq-troubleshooting.md (verified)
 - Skipped: ui-layout.md (todo), glossary.md (todo)
 - Gaps: [N] `## TODO` blocks in the artifact — no verified UI layout or glossary available
 ```
@@ -222,7 +224,8 @@ Reading each candidate's frontmatter `status:` (cross-checked against INDEX.md):
 The `N` is filled in after the artifact is written, reflecting the actual count of `## TODO`
 blocks left where UI layout detail or domain-term definitions would have been cited.
 
-**Interpretation:** The user guide can be written from product capabilities and step-by-step flows,
-but will lack interface screenshots/layout guidance (ui-layout is a stub) and will not include
-a glossary section (glossary is a stub). These are surfaced as `## TODO` items for the user to
-complete once the doc skill fills in those files.
+**Interpretation:** The user guide can be written from overview, capabilities, step-by-step flows,
+and known Q&A. It will lack interface layout guidance (ui-layout is a stub) and a glossary
+(glossary is a stub). These are surfaced as `## TODO` items for the user to complete once the
+doc skill fills in those files. This trusted set matches the provenance of the worked example
+at `examples/generated/user-guide/user-guide.md`.
