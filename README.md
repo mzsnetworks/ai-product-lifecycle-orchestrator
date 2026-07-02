@@ -6,10 +6,11 @@
 
 **Turn an app's knowledge base into the artifact you actually need — grounded, never guessed.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-informational.svg)](LICENSE)
-[![Type: Claude Code Skill](https://img.shields.io/badge/Type-Claude%20Code%20Skill-5A45FF.svg)](SKILL.md)
-[![Format: Markdown](https://img.shields.io/badge/Output-Markdown-000000.svg)](#)
-[![Grounded: No Fabrication](https://img.shields.io/badge/Grounded-No%20Fabrication-2ea44f.svg)](#the-one-rule-that-matters)
+[![License](https://img.shields.io/github/license/mzsnetworks/ai-product-lifecycle-orchestrator?color=informational)](LICENSE)
+[![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-5A45FF)](SKILL.md)
+[![Generators](https://img.shields.io/badge/Generators-9-2ea44f)](#what-it-can-generate)
+[![Grounded: No Fabrication](https://img.shields.io/badge/Grounded-No%20Fabrication-2ea44f)](#the-one-rule-that-matters)
+[![Last commit](https://img.shields.io/github/last-commit/mzsnetworks/ai-product-lifecycle-orchestrator)](https://github.com/mzsnetworks/ai-product-lifecycle-orchestrator/commits/main)
 
 </div>
 
