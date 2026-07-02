@@ -45,8 +45,7 @@ brief into the final visual.
 document(s):
 
 1. **Brief Header** — Title of the infographic and a one-line thesis summarising the story it
-   tells. (Source: `00-overview.md` if available; otherwise derived from `features.md` app
-   description. If neither is verified: `## TODO — title/thesis requires a verified source doc`.)
+   tells. (Source: `features.md` app description. If not verified: `## TODO — title/thesis requires a verified source doc`.)
 
 2. **Panel 1 — [What it is]** — Headline introducing the app or concept. Fact: the app's core
    purpose in one sentence. Visual suggestion: hero graphic or icon set. (Source: `features.md`
