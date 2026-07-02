@@ -45,6 +45,29 @@ Read `docs/app-info/MANIFEST.md`. Its `Used For` column is the authoritative rou
 > MANIFEST is the API. Do not hardcode a file-to-artifact mapping in any generator or in SKILL.md.
 > Reading MANIFEST at runtime keeps the orchestrator correct even as the doc set evolves.
 
+### The Consumes floor — a generator's declared inputs are always candidates
+
+MANIFEST narrows priority and ordering and MAY ADD further candidates, but it may **never
+suppress** a document the chosen generator declares it consumes. Each generator's `Consumes` table
+(in `references/generators/<name>.md`) lists the docs that generator reads — **at minimum every
+REQUIRED one, and its optional ones too**. Those declared docs are ALWAYS candidates, regardless of
+whether MANIFEST's `Used For` column routes them to this artifact.
+
+The effective candidate set is therefore the union:
+
+> **Effective candidates = (MANIFEST `Used For` matches) ∪ (chosen generator's `Consumes` docs)**
+
+Apply the trust gate (Step 3) to that union.
+
+**Why:** the producer's `MANIFEST.md` is producer-controlled and can lag the orchestrator's
+generator set, so the generator's own declared inputs are the floor. This keeps selection
+MANIFEST-driven while preventing a lagging MANIFEST from dropping a needed doc.
+
+The trust gate is unchanged and still governs quality: a required-but-`todo`/`partial` consumed doc
+still fails the viability check — that is a real stub, correctly caught, not a routing omission. The
+Consumes floor only guarantees the doc becomes a *candidate*; whether it survives depends on its
+live `status`.
+
 ### Fallback: MANIFEST absent
 
 If `docs/app-info/MANIFEST.md` is not present, warn the user:
@@ -56,11 +79,11 @@ Then use this fixed-set table in place of MANIFEST:
 
 | File | Used For |
 |------|----------|
-| `00-overview.md` | Website copy, exec deck, onboarding, user guide |
-| `architecture.md` | Diagrams, executive deck, admin guide, infographic |
+| `00-overview.md` | Website copy, exec deck, onboarding |
+| `architecture.md` | Diagrams, executive deck, admin guide |
 | `tech-stack.md` | Onboarding, training |
 | `data-model.md` | API docs, developer documentation |
-| `features.md` | Marketing, website, sales, user guide, infographic |
+| `features.md` | Marketing, website, sales, user guide |
 | `users.md` | Onboarding, marketing |
 | `user-flows.md` | User guides, infographics, training |
 | `ui-layout.md` | User guides, onboarding |
@@ -71,10 +94,11 @@ Then use this fixed-set table in place of MANIFEST:
 | `security.md` | Admin guide, security review |
 | `roadmap.md` | Exec deck, release planning |
 | `changelog.md` | Release notes |
-| `faq-troubleshooting.md` | Support docs, website FAQ, user guide |
+| `faq-troubleshooting.md` | Support docs, website FAQ |
 | `glossary.md` | All uses, consistency |
 
-Apply the same matching procedure (step 2 above) against this table.
+Apply the same matching procedure (step 2 above) against this table, then reconcile against the
+chosen generator's Consumes floor exactly as with MANIFEST.
 
 ---
 
@@ -171,17 +195,18 @@ verifying that the procedure produces the expected outcome.
 **Request:** "Write a user guide."
 **Artifact type (from routing table):** `user-guide`
 
-### Step 2 result — candidates from MANIFEST
+### Step 2 result — candidates from MANIFEST, then the Consumes floor
 
-Scanning `examples/app-info/MANIFEST.md` for rows whose `Used For` contains "user guide":
+Scanning `examples/app-info/MANIFEST.md` (the producer-faithful fixture) for rows whose `Used For`
+contains "user guide":
 
-| File | Used For (excerpt) | Matched? |
-|------|--------------------|----------|
-| `00-overview.md` | Website copy, exec deck, onboarding, **user guide** | YES |
-| `architecture.md` | Diagrams, executive deck, admin guide, infographic | no |
+| File | Used For (excerpt) | MANIFEST match? |
+|------|--------------------|-----------------|
+| `00-overview.md` | Website copy, exec deck, onboarding | no |
+| `architecture.md` | Diagrams, executive deck, admin guide | no |
 | `tech-stack.md` | Onboarding, training | no |
 | `data-model.md` | API docs, developer documentation | no |
-| `features.md` | Marketing, website, sales, **user guide**, infographic | YES |
+| `features.md` | Marketing, website, sales, **user guide** | YES |
 | `users.md` | Onboarding, marketing | no |
 | `user-flows.md` | **User guides**, infographics, training | YES |
 | `ui-layout.md` | **User guides**, onboarding | YES |
@@ -192,10 +217,20 @@ Scanning `examples/app-info/MANIFEST.md` for rows whose `Used For` contains "use
 | `security.md` | Admin guide, security review | no |
 | `roadmap.md` | Exec deck, release planning | no |
 | `changelog.md` | Release notes | no |
-| `faq-troubleshooting.md` | Support docs, website FAQ, **user guide** | YES |
+| `faq-troubleshooting.md` | Support docs, website FAQ | no |
 | `glossary.md` | **All uses**, consistency | YES (all uses) |
 
-**Candidate set:** `00-overview.md`, `features.md`, `user-flows.md`, `ui-layout.md`, `faq-troubleshooting.md`, `glossary.md`
+**MANIFEST matches:** `features.md`, `user-flows.md`, `ui-layout.md`, `glossary.md`
+
+**Consumes floor (user-guide generator):** the user-guide generator's `Consumes` table declares
+`features.md` and `user-flows.md` (required) plus `00-overview.md`, `ui-layout.md`, and
+`faq-troubleshooting.md` (optional). Unioning those with the MANIFEST matches ADDS `00-overview.md`
+and `faq-troubleshooting.md` — these enter as candidates **via the Consumes floor, NOT via
+MANIFEST** (the reverted producer MANIFEST does not route either to "user guide"). This is the
+reconciliation rule at work: a lagging MANIFEST cannot drop a doc the generator declares it needs.
+
+**Candidate set (MANIFEST ∪ Consumes floor):** `00-overview.md`, `features.md`, `user-flows.md`,
+`ui-layout.md`, `faq-troubleshooting.md`, `glossary.md`
 
 ### Step 3 result — trust gate
 
@@ -206,9 +241,9 @@ Reading each candidate's frontmatter `status:` (cross-checked against INDEX.md):
 | `00-overview.md` | verified | verified | KEEP |
 | `features.md` | verified | verified | KEEP |
 | `user-flows.md` | verified | verified | KEEP |
-| `ui-layout.md` | todo | todo | DROP |
+| `ui-layout.md` | todo | todo | DROP → Skipped |
 | `faq-troubleshooting.md` | verified | verified | KEEP |
-| `glossary.md` | todo | todo | DROP |
+| `glossary.md` | todo | todo | DROP → omitted silently (consistency doc, no Skipped entry) |
 
 **Trusted set:** `00-overview.md`, `features.md`, `user-flows.md`, `faq-troubleshooting.md`
 
@@ -217,15 +252,18 @@ Reading each candidate's frontmatter `status:` (cross-checked against INDEX.md):
 ```markdown
 **Provenance**
 - Used: 00-overview.md (verified), features.md (verified), user-flows.md (verified), faq-troubleshooting.md (verified)
-- Skipped: ui-layout.md (todo), glossary.md (todo)
-- Gaps: [N] `## TODO` blocks in the artifact — no verified UI layout or glossary available
+- Skipped: ui-layout.md (todo)
+- Gaps: [N] `## TODO` blocks in the artifact — no verified UI layout available
 ```
 
 The `N` is filled in after the artifact is written, reflecting the actual count of `## TODO`
-blocks left where UI layout detail or domain-term definitions would have been cited.
+blocks left where UI layout detail would have been cited. Note that `glossary.md` (todo) is
+**omitted silently** — it is a consistency enhancement, not a content source, so it does not appear
+in Skipped (see the glossary rule in `references/generators/user-guide.md` and
+`references/quality-checklist.md`).
 
 **Interpretation:** The user guide can be written from overview, capabilities, step-by-step flows,
-and known Q&A. It will lack interface layout guidance (ui-layout is a stub) and a glossary
-(glossary is a stub). These are surfaced as `## TODO` items for the user to complete once the
-doc skill fills in those files. This trusted set matches the provenance of the worked example
-at `examples/generated/user-guide/user-guide.md`.
+and known Q&A. It will lack interface layout guidance (ui-layout is a stub), surfaced as a `## TODO`
+for the user to complete once the doc skill fills that file in; the glossary appendix is simply
+omitted. This trusted set and Skipped list match the provenance of the worked example at
+`examples/generated/user-guide/user-guide.md`.

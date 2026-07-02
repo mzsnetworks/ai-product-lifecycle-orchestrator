@@ -36,6 +36,10 @@ Before writing any artifact to `docs/generated/`, confirm:
       explains the reason or rationale, not just the surface fact. Generic "what" statements
       without context have been revised or flagged.
 
+- [ ] **Glossary consistency doc** — A verified `glossary.md` may be appended as a consistency
+      appendix; if it is `todo` or absent, omit it silently — no Skipped entry, since it is a
+      consistency enhancement, not a content source.
+
 - [ ] **Provenance report ready** — A provenance block using the canonical format below is
       prepared and will be printed immediately after the artifact:
 

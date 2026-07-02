@@ -133,6 +133,9 @@ The provenance report (Step 6 below) accounts for every verified doc used and ev
 - `faq-troubleshooting.md` not verified → emit `## TODO` for the Troubleshooting section;
   continue otherwise.
 
+A verified `glossary.md` may be appended as a consistency appendix; if it is `todo` or absent, omit
+it silently — no Skipped entry, since it is a consistency enhancement, not a content source.
+
 In all cases, every skipped doc is recorded in the provenance Skipped list with its reason
 (`todo`, `partial`, or `missing`).
 

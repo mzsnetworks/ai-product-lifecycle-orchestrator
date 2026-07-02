@@ -13,11 +13,11 @@ level is **not** here — check [INDEX.md](INDEX.md) and each doc's `status` fro
 
 | File | Purpose | Used For |
 |------|---------|----------|
-| `00-overview.md` | What the app is, who it's for | Website copy, exec deck, onboarding, user guide |
-| `architecture.md` | System design | Diagrams, executive deck, admin guide, infographic |
+| `00-overview.md` | What the app is, who it's for | Website copy, exec deck, onboarding |
+| `architecture.md` | System design | Diagrams, executive deck, admin guide |
 | `tech-stack.md` | Languages, frameworks, infra | Onboarding, training |
 | `data-model.md` | Entities and schema | API docs, developer documentation |
-| `features.md` | Product capabilities | Marketing, website, sales, user guide, infographic |
+| `features.md` | Product capabilities | Marketing, website, sales, user guide |
 | `users.md` | Target users and personas | Onboarding, marketing |
 | `user-flows.md` | Key journeys / processes | User guides, infographics, training |
 | `ui-layout.md` | Interface organization | User guides, onboarding |
@@ -28,7 +28,7 @@ level is **not** here — check [INDEX.md](INDEX.md) and each doc's `status` fro
 | `security.md` | Auth and secrets | Admin guide, security review |
 | `roadmap.md` | Planned direction | Exec deck, release planning |
 | `changelog.md` | Release history | Release notes |
-| `faq-troubleshooting.md` | Common questions and fixes | Support docs, website FAQ, user guide |
+| `faq-troubleshooting.md` | Common questions and fixes | Support docs, website FAQ |
 | `glossary.md` | Domain terms | All uses, consistency |
 
 ## TODO
